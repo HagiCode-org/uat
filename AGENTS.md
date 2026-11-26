@@ -20,13 +20,16 @@ pnpm run playwright:install
 pnpm test
 pnpm run test:headed
 pnpm run test:ui
+pnpm run check:registry      # registry neutrality (also run in CI)
+pnpm run test:registry       # node tests for the registry check
 UAT_BASE_URL=<url> pnpm test   # override target, default https://hagicode.com
 ```
 
 ## Key Paths
 
 - `tests/`: Playwright test specs (currently `site-download.spec.ts`, the site download entry coverage)
-- `playwright.config.ts`: Playwright configuration (`UAT_BASE_URL` sets the target site; single `chromium` project; in CI 2 retries, 2 workers, trace/video kept on failure)
+- `playwright.config.ts`: Playwright configuration (`UAT_BASE_URL` sets the target site; single `chromium` project; in CI 2 retries, 2 workers, trace on first retry, video and screenshot kept on failure)
+- `scripts/check-registry-neutrality.mjs`: registry neutrality check (lockfile tarballs, registry config, mirror URLs in tracked files), tested by `scripts/check-registry-neutrality.node-test.mjs`
 - `.github/workflows/uat-playwright.yml`: CI run (Node 24, headed Chromium under xvfb, every 4 hours plus on changes to tests/config; manual runs accept a `base_url` input, otherwise `UAT_BASE_URL` var/secret)
 - `playwright-report/`, `test-results/`, `blob-report/`: generated output, gitignored; do not commit
 
