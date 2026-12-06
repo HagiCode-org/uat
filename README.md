@@ -35,7 +35,7 @@ pnpm test -- tests/site-download.spec.ts --project=chromium
 ## 当前假设
 
 - 默认目标站点是英文首页 `https://hagicode.com`
-- Header 下载控件使用 `data-action-group="segmented"`、独立 toggle 按钮和 `role="menu"` 菜单语义
+- Header 下载控件使用 `data-action-group="segmented"`、独立 toggle 按钮和 `aria-haspopup="dialog"` 的平台/安装包选择面板语义（不是 ARIA menu）
 - 合法主动作结果包括直接下载，或回退到 `/desktop/` / `https://index.hagicode.com/desktop/history/`
 - GitHub 主下载在浏览器侧可能重定向到 `release-assets.githubusercontent.com`，这仍属于合法桌面包下载结果
 - 菜单中的可执行入口至少要提供一个桌面下载源或版本历史回退链接；仅有占位或容器入口不算通过
